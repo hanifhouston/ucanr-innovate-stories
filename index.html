@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<!--
+  UC ANR Innovate "From the field" stories strip: the three newest stories as static
+  cards, built to sit inside an iframe on the Drupal Home page (CKEditor's iFrame tool).
+
+  - Built by build-feed.py from stories.json. Edit this template (strip-template.html)
+    or stories.json, never the generated index.html.
+  - Transparent background: the light-gray box behind it on Home shows through.
+  - Three cards across from 620px wide; below that, three rows with a thumbnail.
+    Both fit an iframe 360px tall, so embed with width="100%" height="360".
+  - Links open in the full window (target="_top"), like any other link on the page.
+  - Photos load from ucanr.edu, where the articles keep them.
+  - Hosted on GitHub Pages at https://hanifhouston.github.io/ucanr-innovate-stories/
+    (repo hanifhouston/ucanr-innovate-stories). After rebuilding, copy index.html there and push.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latest stories · UC ANR Innovate</title>
+<style>
+  html, body { margin: 0; background: transparent; }
+  body { font: 16px/1.4 "Vegur", "Myriad Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color: #212529; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .card { position: relative; box-sizing: border-box; display: flex; flex-direction: column; background: #fff; border: 1px solid #dee2e6; border-radius: 8px; overflow: hidden; }
+  .card img { display: block; width: 100%; height: 158px; object-fit: cover; background: #e9ecef; }
+  .text { padding: 12px 14px 14px; }
+  time { display: block; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #5c6670; }
+  h3 { margin: 4px 0 6px; font-size: 17px; line-height: 1.25; font-weight: 700; }
+  h3, p { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+  h3 { -webkit-line-clamp: 5; }   /* the headline gets the room; the summary gives way */
+  p { -webkit-line-clamp: 2; }
+  a { color: #003c61; text-decoration: none; }
+  a::after { content: ""; position: absolute; inset: 0; }   /* the whole card is the link */
+  .card:hover a { color: #005fae; text-decoration: underline; }
+  .card:hover { border-color: #adb5bd; }
+  a:focus-visible { outline: none; }
+  .card:focus-within { outline: 3px solid #fdbd10; outline-offset: -3px; }
+  p { margin: 0; font-size: 14px; line-height: 1.35; color: #495057; }
+
+  /* narrow: three rows, thumbnail on the left, no summary */
+  @media (max-width: 619px) {
+    ul { grid-template-columns: 1fr; gap: 8px; }
+    .card { flex-direction: row; align-items: stretch; height: 112px; }
+    .card img { flex: none; width: 88px; height: 100%; }
+    .text { padding: 9px 10px 9px 12px; min-width: 0; }
+    time { font-size: 12px; }
+    h3 { margin: 2px 0 0; font-size: 14.5px; line-height: 1.22; -webkit-line-clamp: 4; }
+    p { display: none; }
+  }
+</style>
+</head>
+<body>
+<ul>
+  <li class="card">
+    <img src="https://ucanr.edu/sites/default/files/styles/large_square/public/2026-10/01_Agricultural-Automation_Coastal-Veg-Field-Day_sm.jpg.webp" alt="" width="480" height="480" loading="lazy">
+    <div class="text">
+      <time datetime="2026-10-20">Oct. 20, 2026</time>
+      <h3><a href="https://ucanr.edu/blog/food-blog/article/agtech-innovation-grants" target="_top">California AgTech Alliance opens applications for Innovation Grants of up to $50,000</a></h3>
+      <p>The Innovation Grants Program, which helps ag tech startups test, validate and commercialize innovations, is accepting applications through Nov. 20.</p>
+    </div>
+  </li>
+  <li class="card">
+    <img src="https://ucanr.edu/sites/default/files/styles/large_square/public/2026-09/FRC-TestingRobot.jpg.webp" alt="" width="480" height="480" loading="lazy">
+    <div class="text">
+      <time datetime="2026-09-21">Sept. 21, 2026</time>
+      <h3><a href="https://ucanr.edu/blog/anr-news-releases/article/frc-2027-launch" target="_top">Farm Robotics Challenge launches 2027 season with new divisions and Startup pathway</a></h3>
+      <p>For the 2027 season, the Farm Robotics Challenge features a new three-division structure, a Startup pathway and more than $200,000 in prizes and startup support.</p>
+    </div>
+  </li>
+  <li class="card">
+    <img src="https://ucanr.edu/sites/default/files/styles/large_square/public/2026-08/AutomaticStrawberryPicker_sm.jpg.webp" alt="" width="480" height="480" loading="lazy">
+    <div class="text">
+      <time datetime="2026-08-31">Aug. 31, 2026</time>
+      <h3><a href="https://ucanr.edu/blog/food-blog/article/ag-tech-cohort" target="_top">UC ANR Connect seeks commercially ready ag tech for California crops</a></h3>
+      <p>Applications are now open for UC ANR Connect, a grower-informed commercialization program operated by UC ANR Innovate. Applications will be accepted through Sept. 18.</p>
+    </div>
+  </li>
+</ul>
+</body>
+</html>

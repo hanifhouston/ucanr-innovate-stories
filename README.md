@@ -1,10 +1,11 @@
-# UC ANR Innovate stories feed
+# UC ANR Innovate stories strip
 
-`feed.xml` is an RSS feed of the stories listed at
-https://ucanr.edu/site/innovate/collection/stories. The news carousel on
-https://ucanr.edu/site/innovate reads it.
+`index.html` shows the three newest stories from
+https://ucanr.edu/site/innovate/collection/stories as static cards. It is made to sit
+in an iframe in the "From the field" section of https://ucanr.edu/site/innovate.
 
-Served at https://hanifhouston.github.io/ucanr-innovate-stories/feed.xml
+- Strip: https://hanifhouston.github.io/ucanr-innovate-stories/
+- RSS feed of every story: https://hanifhouston.github.io/ucanr-innovate-stories/feed.xml
 
-The feed is built in the Innovate website working folder (`tools/stories-feed/`);
-copy the rebuilt `feed.xml` here to update it.
+Both files are built in the Innovate website working folder (`tools/stories-feed/`);
+copy the rebuilt files here to update them.
