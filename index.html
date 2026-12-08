@@ -20,10 +20,12 @@
 <title>Latest stories · UC ANR Innovate</title>
 <style>
   html, body { margin: 0; background: transparent; }
+  /* the strip fills the iframe (360px on Home), so the box around it is padded evenly; the photos take up the slack */
   body { font: 16px/1.4 "Vegur", "Myriad Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color: #212529; }
-  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; height: 100vh; min-height: 340px; max-height: 420px; }
   .card { position: relative; box-sizing: border-box; display: flex; flex-direction: column; background: #fff; border: 1px solid #dee2e6; border-radius: 8px; overflow: hidden; }
-  .card img { display: block; width: 100%; height: 158px; object-fit: cover; background: #e9ecef; }
+  .card img { display: block; width: 100%; height: auto; min-height: 120px; flex: 1 1 120px; object-fit: cover; background: #e9ecef; }
+  .text { flex: none; }
   .text { padding: 12px 14px 14px; }
   time { display: block; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #5c6670; }
   h3 { margin: 4px 0 6px; font-size: 17px; line-height: 1.25; font-weight: 700; }
@@ -38,12 +40,21 @@
   .card:focus-within { outline: 3px solid #fdbd10; outline-offset: -3px; }
   p { margin: 0; font-size: 14px; line-height: 1.35; color: #495057; }
 
+  /* where the browser can, the three photos share one height and the text blocks line up */
+  @supports (grid-template-rows: subgrid) {
+    @media (min-width: 620px) {
+      ul { grid-template-rows: minmax(120px, 1fr) auto; }
+      .card { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
+      .card img { height: 100%; min-height: 0; }
+    }
+  }
+
   /* narrow: three rows, thumbnail on the left, no summary */
   @media (max-width: 619px) {
-    ul { grid-template-columns: 1fr; gap: 8px; }
-    .card { flex-direction: row; align-items: stretch; height: 112px; }
-    .card img { flex: none; width: 88px; height: 100%; }
-    .text { padding: 9px 10px 9px 12px; min-width: 0; }
+    ul { grid-template-columns: 1fr; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .card { flex-direction: row; align-items: stretch; }
+    .card img { flex: none; width: 88px; height: 100%; min-height: 0; }
+    .text { flex: 1; padding: 9px 10px 9px 12px; min-width: 0; }
     time { font-size: 12px; }
     h3 { margin: 2px 0 0; font-size: 14.5px; line-height: 1.22; -webkit-line-clamp: 4; }
     p { display: none; }
